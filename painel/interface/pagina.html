@@ -1,0 +1,321 @@
+<!doctype html><html lang=pt-BR><head><meta charset=utf-8><title>server maneger</title>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b111b'/%3E%3Crect x='6' y='7' width='20' height='7' rx='2' fill='%2310b981'/%3E%3Crect x='6' y='18' width='20' height='7' rx='2' fill='%2338bdf8'/%3E%3Ccircle cx='11' cy='10.5' r='1.5' fill='%2304130d'/%3E%3Ccircle cx='11' cy='21.5' r='1.5' fill='%2304130d'/%3E%3C/svg%3E">
+<style>/*CSS*/</style></head>
+<body>
+<aside>
+  <div class=brand>
+    <svg width=34 height=34 viewBox="0 0 32 32" aria-hidden=true>
+      <rect width=32 height=32 rx=9 fill="#101c28" stroke="rgba(255,255,255,.1)"/>
+      <rect x=6 y=7 width=20 height=7 rx=2.2 fill="#10b981"/>
+      <rect x=6 y=18 width=20 height=7 rx=2.2 fill="#38bdf8"/>
+      <circle cx=11 cy=10.5 r=1.5 fill="#04130d"/>
+      <circle cx=11 cy=21.5 r=1.5 fill="#04130d"/>
+      <rect x=15 y=9.6 width=8 height=1.8 rx=.9 fill="rgba(4,19,13,.45)"/>
+      <rect x=15 y=20.6 width=8 height=1.8 rx=.9 fill="rgba(4,19,13,.45)"/>
+    </svg>
+    <div class=brand-t><strong>server maneger</strong><span>v15 · Control Center</span></div>
+  </div>
+  <button class="navbtn ativo" id=navGeral onclick="ver('geral')">
+    <svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=3 y=3 width=7 height=7 rx=1.5/><rect x=14 y=3 width=7 height=7 rx=1.5/><rect x=3 y=14 width=7 height=7 rx=1.5/><rect x=14 y=14 width=7 height=7 rx=1.5/></svg>
+    Visão geral
+  </button>
+  <button class=navbtn id=navNova onclick="ver('nova')">
+    <svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=9/><path d="M12 8v8M8 12h8"/></svg>
+    Nova instância
+  </button>
+  <button class=navbtn id=navLixo onclick="ver('lixo');lixo()">
+    <svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+    Lixeira
+  </button>
+  <button class=navbtn id=navAjustes onclick="ver('ajustes');carregarAjustes()">
+    <svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=3/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Ajustes do painel
+  </button>
+
+  <div class=slabel>Instâncias</div>
+  <input id=buscaInst placeholder="Filtrar servidores..." oninput=renderLista()>
+  <div id=lista></div>
+
+  <div class=side-foot>
+    <div class=side-row>
+      <button class=p onclick="todos('iniciar')" style="padding:8px;font-size:12.5px">Iniciar todos</button>
+      <button class=x onclick="todos('parar')" style="padding:8px;font-size:12.5px">Parar todos</button>
+    </div>
+    <div class=linha style=margin:0>
+      <input id=aviso placeholder="Aviso global..." style="flex:1;min-width:0;padding:8px 10px;font-size:13px">
+      <button onclick=avisar() style="padding:8px 10px;font-size:12.5px">Enviar</button>
+    </div>
+    <div class=side-row>
+      <button class=ghost onclick=desligar() style="padding:7px;font-size:12.5px">Fechar</button>
+      <button class=ghost onclick=sair() style="padding:7px;font-size:12.5px">Sair</button>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <div id=alerta hidden>A pasta está dentro do OneDrive, o que pode travar arquivos do mundo. Feche os servidores e mova para <b>C:\Minecraft</b>.</div>
+
+  <section id=geral>
+    <div class=top-head>
+      <div><h2>Seus servidores</h2><p class=sub>Gerencie instâncias Java e Bedrock em um só lugar.</p></div>
+      <button class=p onclick="ver('nova')">+ Nova instância</button>
+    </div>
+    <div class=numeros>
+      <div class="stat"><small>Instâncias</small><b id=kTotal>0</b></div>
+      <div class="stat g"><small>Online agora</small><b id=kOn>0</b></div>
+      <div class="stat b"><small>Jogadores conectados</small><b id=kJog>0</b></div>
+      <div class="stat"><small>RAM alocada (ativos)</small><b id=kRam>0 GB</b></div>
+    </div>
+    <div id=cartoes></div>
+  </section>
+
+  <section id=lixo hidden>
+    <div class=top-head>
+      <div><h2>Lixeira</h2><p class=sub id=total>Carregando...</p></div>
+      <button class=x onclick="mexer('lixo_esvaziar','','Esvaziar a lixeira permanentemente? Não dá para desfazer.')">Esvaziar lixeira</button>
+    </div>
+    <div class=caixa><div id=itens></div></div>
+  </section>
+
+  <section id=nova hidden>
+    <div class=top-head><div><h2>Nova instância</h2><p class=sub>Escolha a edição, versão e carregador para começar.</p></div></div>
+    <div class=caixa>
+      <div class=linha>
+        <input id=nome placeholder="Nome da instância" style=min-width:210px>
+        <select id=tipo>
+          <option value=vanilla>Java Vanilla</option>
+          <option value=paper>Java Paper (plugins)</option>
+          <option value=fabric>Java Fabric</option>
+          <option value=neoforge>Java NeoForge</option>
+          <option value=forge>Java Forge</option>
+          <option value=quilt>Java Quilt</option>
+          <option value=bedrock>Bedrock Dedicated</option>
+        </select>
+        <input id=versao value="26.4.1" placeholder="Versão (ex.: 1.20.1)" style=width:170px>
+        <select class=javas id=njava></select>
+      </div>
+      <div class=linha><input id=contato type=email placeholder="Seu e-mail (obrigatório apenas para Paper)" style=min-width:280px></div>
+      <div class=linha><label class=chk><input type=checkbox id=eula> Li e aceito o <a href="https://aka.ms/MinecraftEULA" target=_blank>EULA do Minecraft</a> (Java)</label></div>
+      <div class=linha style=margin:14px 0 0><button class=p onclick=criar()>Criar instância</button></div>
+    </div>
+  </section>
+
+  <section id=ajustes hidden>
+    <div class=top-head><div><h2>Ajustes do painel</h2><p class=sub>Integrações, segurança e acesso remoto.</p></div></div>
+    <div class=grid2>
+      <div class=caixa>
+        <h3>CurseForge API</h3>
+        <p class=muted id=cfStatus>Verificando...</p>
+        <p class=muted>Crie uma chave grátis em <a href="https://console.curseforge.com" target=_blank>console.curseforge.com</a> para buscar e instalar mods do CurseForge.</p>
+        <div class=linha><input id=cfkey type=password placeholder="Cole sua x-api-key aqui" style=flex:1><button class=p onclick=salvarCf()>Salvar</button></div>
+        <button class=x onclick=limparCf() style="font-size:12.5px;padding:7px 12px">Remover chave</button>
+      </div>
+      <div class=caixa>
+        <h3>Acesso pelo celular (senha)</h3>
+        <p class=muted id=senhaStatus>Verificando...</p>
+        <div class=linha><input id=senha type=password placeholder="Nova senha (8+ caracteres)" style=flex:1><button class=p onclick=definirSenha()>Salvar</button></div>
+        <p class=muted style=margin:0>Reinicie o painel após alterar. Deixe vazio e salve para desativar o acesso externo.</p>
+      </div>
+    </div>
+    <div class=caixa style=margin-top:16px>
+      <div class=linha style="justify-content:space-between;margin-bottom:8px">
+        <div class=linha style=margin:0><h3 style=margin:0>Túnel público (playit.gg)</h3><span id=plChip class=chip>Parado</span></div>
+        <div class=linha style=margin:0>
+          <button class=p id=plStart onclick="playitAcao('iniciar')">▶ Iniciar playit</button>
+          <button class=x id=plStop onclick="playitAcao('parar')">■ Parar</button>
+          <button class=ghost onclick=carregarPlayit()>Atualizar</button>
+        </div>
+      </div>
+      <p class=muted id=plInfo>Carregando status...</p>
+      <div id=plClaim hidden class=linha><span class=chip style="color:#fde68a;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.1)">Ativação pendente</span><a id=plClaimLink target=_blank rel="noopener noreferrer">Abrir link de ativação</a></div>
+      <div id=plAddrs class=chips style=margin-bottom:10px></div>
+      <div class=grid2 style=margin-top:10px>
+        <div>
+          <p class=muted style="margin:0 0 6px">Endereço público <b>Java</b> (ex.: meu-sv.gl.joinmc.link)</p>
+          <div class=linha style=margin:0><input id=plJava placeholder="Endereço Java" style=flex:1><button onclick=salvarPlayit()>Salvar</button></div>
+        </div>
+        <div>
+          <p class=muted style="margin:0 0 6px">Endereço público <b>Bedrock</b> (ex.: meu-sv.gl.at.ply.gg:19132)</p>
+          <div class=linha style=margin:0><input id=plBed placeholder="Endereço + porta Bedrock" style=flex:1><button onclick=salvarPlayit()>Salvar</button></div>
+        </div>
+      </div>
+      <div style=margin-top:10px>
+        <p class=muted style="margin:0 0 6px">Caminho do playit.exe (opcional, se não achar automático)</p>
+        <div class=linha style=margin:0><input id=plExe placeholder="Automático" style=flex:1><button onclick=salvarPlayit()>Salvar</button></div>
+      </div>
+      <pre id=plLog hidden style="height:140px;margin:12px 0 0;font-size:11.5px"></pre>
+    </div>
+    <div class=caixa style=margin-top:16px>
+      <h3>Informações do ambiente</h3>
+      <p class=muted id=pastaInfo style=margin:0></p>
+    </div>
+  </section>
+
+  <div id=servidor hidden>
+    <div class=top-head>
+      <div><h2 id=titulo></h2><p class=sub id=subserv></p></div>
+      <div class=linha style=margin:0>
+        <button class=p onclick="acao('iniciar')">▶ Iniciar</button>
+        <button onclick="acao('reiniciar')">↻ Reiniciar</button>
+        <button class=x onclick="acao('parar')">■ Parar</button>
+      </div>
+    </div>
+    <nav id=abas></nav>
+
+    <section data-aba="Visão geral">
+      <div class=numeros>
+        <div class=stat><small>Status</small><b id=status></b></div>
+        <div class=stat><small>Tempo ligado</small><b id=tempo></b></div>
+        <div class="stat b"><small>Jogadores</small><b id=qtd></b></div>
+        <div class="stat g"><small>RAM usada</small><b id=mem></b></div>
+        <div class=stat><small>Processador</small><b id=cpu></b></div>
+      </div>
+      <div class=grid2>
+        <div class=caixa>
+          <h3>Conexão e armazenamento</h3>
+          <div class=linha>
+            <button onclick="ip('')">Copiar IP local</button>
+            <button onclick="ip(1)">Copiar IP Tailscale</button>
+            <button onclick=copiarPlayit()>Copiar playit</button>
+            <button onclick="acao('pasta')">Abrir pasta</button>
+          </div>
+          <div class=linha style=margin-top:14px>
+            <span class=muted style=margin:0>RAM do Java (GB)</span>
+            <input id=ram type=number min=1 max=64 value=2 style=width:88px>
+          </div>
+          <div class=chips id=discoChips style=margin-top:12px></div>
+        </div>
+        <div class=caixa>
+          <h3>Automação e Java</h3>
+          <div class="linha java">Java <select class=javas id=sjava style=flex:1></select></div>
+          <p id=jaw class="muted java"></p>
+          <div class="linha java">Flags JVM <select id=flags style=flex:1><option value=padrao>Padrão (-Xmx)</option><option value=aikar>Aikar's Flags (G1GC)</option><option value=zgc>Generational ZGC (Java 21+)</option></select></div>
+          <div class=linha><label class=chk><input type=checkbox id=auto> Backup antes de iniciar (mantém 10)</label></div>
+          <div class=linha><label class=chk><input type=checkbox id=auto_restart> Reiniciar se cair (máx. 3x / 10 min)</label></div>
+          <div class=linha><span class=muted style=margin:0>Reinício diário</span><input type=time id=hora></div>
+          <button class=p onclick=guardar()>Salvar opções</button>
+        </div>
+      </div>
+      <div class=caixa style=margin-top:16px>
+        <h3>Gerenciar instância</h3>
+        <div class=linha style=margin:0>
+          <button onclick=renomear()>Renomear</button>
+          <button class=x onclick=forcar()>Forçar parada</button>
+          <button class=x onclick=excluir()>Excluir instância</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-aba=Console>
+      <div class=caixa>
+        <div class=linha>
+          <input id=filtro placeholder="Filtrar console..." style=flex:1 oninput=renderLog()>
+          <label class=chk><input type=checkbox id=pausar> Pausar</label>
+          <button onclick="linhasLog=[];renderLog()">Limpar</button>
+          <button onclick="window.open('/api/log_baixar?id='+encodeURIComponent(atual))">Baixar log</button>
+        </div>
+        <pre id=log></pre>
+        <div class=linha><input id=cmd placeholder="Digite um comando (Enter envia, ↑/↓ histórico)" style=flex:1></div>
+        <div class=linha style=margin:0>
+          <button onclick="rapido('list')">Online</button>
+          <button onclick="rapido('time set day')">Dia</button>
+          <button onclick="rapido('time set night')">Noite</button>
+          <button onclick="rapido('weather clear')">Limpar clima</button>
+          <button class=java onclick="rapido('save-all')">Salvar mundo</button>
+          <button class=java onclick="rapido('whitelist reload')">Recarregar whitelist</button>
+        </div>
+      </div>
+      <div class="caixa java">
+        <h3>Relatórios de falha (crash-reports)</h3>
+        <div id=crashes></div>
+        <div id=crashbox hidden style=margin-top:12px>
+          <div class=linha><b id=crashtit></b><button onclick=copiarCrash()>Copiar</button><button onclick="$('crashbox').hidden=true">Fechar</button></div>
+          <pre id=crashtxt style=height:35vh></pre>
+        </div>
+      </div>
+    </section>
+
+    <section data-aba=Jogadores>
+      <div class=caixa>
+        <h3>Gerenciar jogador</h3>
+        <div class=linha style=margin:0>
+          <input id=jogador placeholder="Nome do jogador" style=min-width:220px>
+          <button class=p onclick="no('allow')">Liberar</button>
+          <button onclick="no('op')">Dar OP</button>
+          <button onclick="no('deop')">Tirar OP</button>
+          <button onclick="no('kick')">Expulsar</button>
+          <button class="x java" onclick="no('ban')">Banir</button>
+        </div>
+      </div>
+      <div class=grid2>
+        <div class=caixa><h3>Online agora</h3><div id=online></div></div>
+        <div class=caixa><h3>Liberados (Whitelist / Allowlist)</h3><div id=jwhite></div></div>
+        <div class=caixa><h3>Operadores</h3><div id=jops></div></div>
+        <div class="caixa java"><h3>Banidos</h3><div id=jban></div></div>
+      </div>
+    </section>
+
+    <section data-aba=Mods>
+      <div class="caixa java">
+        <div class=linha style="justify-content:space-between;margin-bottom:12px">
+          <h3 style=margin:0>Buscar mods e plugins</h3>
+          <div class=seg>
+            <button id=srcMr class=ativo onclick="setFonte('modrinth')">Modrinth</button>
+            <button id=srcCf class=cf onclick="setFonte('curseforge')">CurseForge</button>
+          </div>
+        </div>
+        <div class=linha>
+          <select id=loader><option value="">Carregador</option><option>fabric</option><option>neoforge</option><option>forge</option><option>quilt</option><option>paper</option></select>
+          <input id=mver placeholder="Versão (ex.: 1.20.1)" style=width:165px>
+          <input id=busca placeholder="Nome do mod ou plugin..." style=flex:1 onkeydown="if(event.key=='Enter')buscar()">
+          <button class=p onclick=buscar()>Buscar</button>
+        </div>
+        <p class=muted id=cfHint hidden style=margin-top:0>Para buscar no CurseForge, adicione sua chave API em <a href="#" onclick="ver('ajustes');carregarAjustes();return false">Ajustes do painel</a>.</p>
+        <div id=achados></div>
+      </div>
+      <div class=caixa>
+        <h3>Instalar por link</h3>
+        <div class=linha>
+          <input id=link type=url placeholder="Cole link do Modrinth, CurseForge ou arquivo direto (https://...)" style=flex:1>
+          <button class=p onclick=porLink()>Instalar</button>
+        </div>
+        <p class=muted style=margin:0>Java: link Modrinth/CurseForge, .jar ou textura .zip. Bedrock: .mcpack ou .mcaddon.</p>
+      </div>
+      <div class=caixa>
+        <button class="p bed" onclick=bedrock() style=margin-bottom:14px>Baixar / atualizar servidor oficial Bedrock</button>
+        <div class=linha style=justify-content:space-between>
+          <h3 id=tmods style=margin:0></h3>
+          <button class=java onclick=checarUpdates()>Verificar atualizações (Modrinth)</button>
+        </div>
+        <div id=updates></div>
+        <div id=drop onclick=arquivo.click()>Arraste arquivos aqui ou clique para escolher</div>
+        <input type=file id=arquivo multiple hidden onchange=enviar()>
+        <div id=mods></div>
+      </div>
+    </section>
+
+    <section data-aba=Backups>
+      <div class=caixa>
+        <div class=linha style=justify-content:space-between>
+          <div><h3 style=margin:0>Backups do mundo</h3><p class=muted style=margin:2px 0 0>Java suporta backup mesmo ligado (a quente).</p></div>
+          <button class=p onclick="acao('backup').then(()=>{toast('Backup iniciado.');setTimeout(recarregar,1800)})">Fazer backup agora</button>
+        </div>
+        <div id=backups style=margin-top:10px></div>
+      </div>
+    </section>
+
+    <section data-aba=Configurações>
+      <div class=caixa>
+        <h3>Configuração rápida (server.properties)</h3>
+        <div id=campos></div>
+        <h3 style=margin-top:18px>Arquivo completo</h3>
+        <textarea id=texto></textarea>
+        <div class=linha style=margin:12px 0 0><button class=p onclick=salvar()>Salvar configurações</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id=toasts></div>
+
+<script>/*JS*/</script></body></html>

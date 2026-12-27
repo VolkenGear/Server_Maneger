@@ -1,0 +1,16 @@
+instancias/
+java/
+bedrock/
+backups/
+lixeira/
+runtimes/
+playit/
+__pycache__/
+painel_senha.json
+painel_config.json
+painel_ajustes.json
+build/
+dist/
+Output/
+*.spec
+janela/
