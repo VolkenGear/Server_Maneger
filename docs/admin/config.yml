@@ -4,3 +4,24 @@ backend:
 
 media_folder: "docs/uploads"
 public_folder: "/uploads"
+
+collections:
+  - name: "site"
+    label: "Configurações do Site"
+    files:
+      - name: "site_json"
+        label: "Dados do Painel"
+        file: "docs/content/site.json"
+        fields:
+          - {
+              label: "Título do Site",
+              name: "title",
+              widget: "string",
+              required: false,
+            }
+          - {
+              label: "Descrição",
+              name: "description",
+              widget: "text",
+              required: false,
+            }
