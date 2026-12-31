@@ -44,7 +44,7 @@ def listar_lixeira():
         arquivos = x.rglob("*") if x.is_dir() else [x]
         quando = x.name.split("_")[0][:10]
         itens.append({"item": x.name, "nome": x.name.split("_", 1)[-1],
-                      "tipo": "instância" if x.is_dir() else "arquivo",
+                      "tipo": "instância" if x.is_dir() and origens().get(x.name, "instancias/x").count("/") == 1 else "pasta" if x.is_dir() else "arquivo",
                       "data": time.strftime("%d/%m/%Y %H:%M", time.localtime(int(quando))) if quando.isdigit() else "?",
                       "bytes": sum(f.stat().st_size for f in arquivos if f.is_file())})
     return sorted(itens, key=lambda i: i["item"], reverse=True)

@@ -1,3 +1,4 @@
+git restore criar_programa.bat instalador.iss# === Runtime / dados do usuário ===
 instancias/
 java/
 bedrock/
@@ -5,12 +6,49 @@ backups/
 lixeira/
 runtimes/
 playit/
-__pycache__/
+envios/
 painel_senha.json
 painel_config.json
 painel_ajustes.json
+
+# === Build / distribuição ===
 build/
 dist/
 Output/
 *.spec
+*.exe
+!docs/**/*.exe          # só por precaução (não deve haver)
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+.venv/
+venv/
+ENV/
+
+# === WebView2 / cache da janela ===
 janela/
+
+# === Sistema / IDE ===
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# === Segredos e ambiente local ===
+.env
+.env.*
+*.pem
+*.key
+secrets/

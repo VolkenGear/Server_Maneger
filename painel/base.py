@@ -48,7 +48,8 @@ def resumo(senha, sal):
 LIXEIRA = BASE / "lixeira"
 
 
-LIMITES = {"senha": 4096, "link": 2048, "props": 1 << 20, "arquivo": 500 << 20}
+LIMITES = {"senha": 4096, "link": 2048, "props": 1 << 20, "arquivo": 500 << 20,
+           "importar_enviar": 500 << 20, "arq_enviar": 500 << 20, "arq_salvar": 1 << 20}
 
 
 LOADERS = ("fabric", "neoforge", "forge", "quilt", "paper")

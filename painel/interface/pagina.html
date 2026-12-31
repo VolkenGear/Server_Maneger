@@ -14,7 +14,7 @@
       <rect x=15 y=9.6 width=8 height=1.8 rx=.9 fill="rgba(4,19,13,.45)"/>
       <rect x=15 y=20.6 width=8 height=1.8 rx=.9 fill="rgba(4,19,13,.45)"/>
     </svg>
-    <div class=brand-t><strong>server maneger</strong><span>v15 · Control Center</span></div>
+    <div class=brand-t><strong>server maneger</strong><span>v16 · Control Center</span></div>
   </div>
   <button class="navbtn ativo" id=navGeral onclick="ver('geral')">
     <svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=3 y=3 width=7 height=7 rx=1.5/><rect x=14 y=3 width=7 height=7 rx=1.5/><rect x=3 y=14 width=7 height=7 rx=1.5/><rect x=14 y=14 width=7 height=7 rx=1.5/></svg>
@@ -208,6 +208,11 @@
     </section>
 
     <section data-aba=Console>
+      <div class="caixa java">
+        <h3>O servidor não abriu?</h3>
+        <button onclick=diagnosticar()>Diagnosticar</button>
+        <div id=diag></div>
+      </div>
       <div class=caixa>
         <div class=linha>
           <input id=filtro placeholder="Filtrar console..." style=flex:1 oninput=renderLog()>
@@ -292,6 +297,37 @@
         <div id=drop onclick=arquivo.click()>Arraste arquivos aqui ou clique para escolher</div>
         <input type=file id=arquivo multiple hidden onchange=enviar()>
         <div id=mods></div>
+      </div>
+    </section>
+
+    <section data-aba=Importar>
+      <div class="caixa java">
+        <h3>Importar mods ou modpack</h3>
+        <p class=muted>.zip, .mrpack, modlist.html ou .txt com um link ou nome do Modrinth por linha. Nada existente é sobrescrito.</p>
+        <div class=linha><input type=file id=impArq class=muda accept=".zip,.mrpack,.txt,.html" onchange=impEnviar()></div>
+        <div id=impPrevia></div>
+        <div id=impProg></div>
+        <button class="x muda" onclick=impDesfazer()>Desfazer última importação</button>
+      </div>
+      <div class="caixa java">
+        <h3>Pastas de modpacks neste PC</h3>
+        <div class=linha id=impPasta><input id=impRaiz placeholder="Cole o caminho de outra pasta" style=flex:1><button onclick=impSalvarPasta()>Salvar pasta</button></div>
+        <button onclick=impPacks()>Procurar modpacks</button>
+        <div id=impLista></div>
+      </div>
+      <div class="caixa java">
+        <h3>Mods só de cliente</h3>
+        <button onclick=impCliente()>Verificar</button>
+        <div id=impCli></div>
+      </div>
+    </section>
+
+    <section data-aba=Arquivos>
+      <div class=caixa>
+        <div class=linha><button onclick=arqSubir()>↑ Voltar</button><div id=arqOnde class=linha style="flex:1;margin:0"></div><input id=arqBusca placeholder="Buscar nesta pasta" oninput=arqAtualizar()><button class=muda onclick=arqNova()>Nova pasta</button><button class=muda onclick="$('arqUp').click()">Enviar arquivo</button><input type=file id=arqUp multiple hidden onchange=arqEnviar()></div>
+        <p class=muted>Atualiza sozinho. Para alterar, pare o servidor. Apagados vão para a lixeira.</p>
+        <div id=arqLista></div>
+        <div id=arqEd hidden><b id=arqNome></b><textarea id=arqTexto></textarea><div class=linha><button class="p muda" onclick=arqSalvar()>Salvar</button><button onclick="$('arqEd').hidden=true">Fechar</button></div></div>
       </div>
     </section>
 

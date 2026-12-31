@@ -16,15 +16,110 @@ collections:
         label: "Dados do Painel"
         file: "docs/content/site.json"
         fields:
-          - {
-              label: "Título do Site",
-              name: "title",
-              widget: "string",
-              required: false,
-            }
-          - {
-              label: "Descrição",
-              name: "description",
-              widget: "text",
-              required: false,
-            }
+          - { label: "Título do Site", name: "title", widget: "string" }
+          - { label: "Descrição (meta)", name: "description", widget: "text" }
+
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Subtítulo", name: "subtitle", widget: "text" }
+              - {
+                  label: "Botão principal (texto)",
+                  name: "btn_primary",
+                  widget: "string",
+                }
+              - {
+                  label: "Botão principal (link)",
+                  name: "btn_primary_link",
+                  widget: "string",
+                }
+              - {
+                  label: "Botão secundário",
+                  name: "btn_secondary",
+                  widget: "string",
+                }
+              - { label: "Nota", name: "note", widget: "text" }
+
+          - label: "Recursos"
+            name: "recursos"
+            widget: "object"
+            fields:
+              - { label: "Título da seção", name: "title", widget: "string" }
+              - { label: "Descrição", name: "description", widget: "text" }
+              - label: "Cards"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Título", name: "title", widget: "string" }
+                  - { label: "Descrição", name: "description", widget: "text" }
+
+          - label: "Como começar"
+            name: "como_comecar"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "description", widget: "text" }
+              - label: "Passo 1"
+                name: "passo1"
+                widget: "object"
+                fields:
+                  - { label: "Título", name: "title", widget: "string" }
+                  - {
+                      label: "Passos",
+                      name: "steps",
+                      widget: "list",
+                      field: { label: "Passo", name: "step", widget: "string" },
+                    }
+              - label: "Passo 2"
+                name: "passo2"
+                widget: "object"
+                fields:
+                  - { label: "Título", name: "title", widget: "string" }
+                  - {
+                      label: "Passos",
+                      name: "steps",
+                      widget: "list",
+                      field: { label: "Passo", name: "step", widget: "string" },
+                    }
+              - { label: "Callout", name: "callout", widget: "text" }
+
+          - label: "Segurança"
+            name: "seguranca"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "description", widget: "text" }
+              - {
+                  label: "Itens",
+                  name: "items",
+                  widget: "list",
+                  field: { label: "Item", name: "item", widget: "string" },
+                }
+
+          - label: "Desenvolvedores"
+            name: "devs"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "description", widget: "text" }
+              - { label: "Comandos", name: "commands", widget: "text" }
+              - { label: "Nota", name: "note", widget: "text" }
+
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Texto", name: "text", widget: "text" }
+              - {
+                  label: "Link do repositório",
+                  name: "repo_link",
+                  widget: "string",
+                }
+              - {
+                  label: "Link de Releases",
+                  name: "releases_link",
+                  widget: "string",
+                }

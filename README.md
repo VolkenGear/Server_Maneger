@@ -7,6 +7,8 @@ Programa para Windows que cria e gerencia servidores Minecraft **Java** e **Bedr
 - Download automático do servidor e do Java certo para cada versão
 - Mods e plugins pelo Modrinth e pelo CurseForge
 - Console, jogadores, backups, lixeira e reinício diário
+- Importação de mods e modpacks (.zip, .mrpack e listas) com prévia e desfazer
+- Gerenciador de arquivos e diagnóstico de servidor que não abre
 - Integração com o playit.gg para jogar com amigos pela internet
 - Acesso pelo celular com senha
 - Os servidores continuam ligados mesmo com o painel fechado

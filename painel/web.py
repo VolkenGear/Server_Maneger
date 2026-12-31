@@ -8,13 +8,14 @@ from .util import aviso_java, conferir_nome, detectar, extrair_zip_seguro, javas
 from .mods import baixar_bedrock, buscar_cf, buscar_mods, cf_key, instalar_cf, instalar_link, instalar_mod
 from .lixeira import item_lixeira, listar_lixeira, lixeira, origens
 from .servidores import servidores
+from . import arquivos, importar, diagnostico
 
 
 def _ler(nome):
     return (Path(__file__).parent / "interface" / nome).read_text("utf-8")
 
 
-PAGINA = _ler("pagina.html").replace("/*CSS*/", _ler("estilo.css"), 1).replace("/*JS*/", _ler("app.js"), 1)
+PAGINA = _ler("pagina.html").replace("/*CSS*/", _ler("estilo.css"), 1).replace("/*JS*/", _ler("app.js") + _ler("extra.js"), 1)
 
 
 def acao_lixeira(rota, nome):
@@ -132,6 +133,29 @@ class Web(BaseHTTPRequestHandler):
             return self.responder(PAGINA, "text/html")
         todos = servidores()
         s = todos.get(q.get("id"))
+        if rota in ("/api/arq_listar", "/api/arq_ler", "/api/arq_baixar", "/api/previa", "/api/cliente", "/api/packs", "/api/progresso", "/api/diagnostico"):
+            if not s:
+                return self.responder({"erro": "Instância não encontrada."})
+            try:
+                if rota == "/api/arq_baixar":
+                    arq = arquivos.caminho(s, q.get("p"))
+                    return self.enviar_arquivo(arq, arq.name)
+                if rota == "/api/arq_listar":
+                    return self.responder({"itens": arquivos.listar(s, q.get("p"))})
+                if rota == "/api/arq_ler":
+                    return self.responder({"texto": arquivos.ler(s, q.get("p"))})
+                if rota == "/api/previa":
+                    return self.responder(importar.analisar(s))
+                if rota == "/api/progresso":
+                    return self.responder(importar.progresso(s))
+                if rota == "/api/diagnostico":
+                    return self.responder(diagnostico.diagnosticar(s))
+                if rota == "/api/cliente":
+                    return self.responder(importar.mods_de_cliente(s))
+                return self.responder({"packs": importar.packs(), "local": self.local(),
+                                       "raizes": [str(r) for r in importar.raizes()]})
+            except Exception as e:
+                return self.responder({"erro": str(e)})
         if rota == "/api/props":
             arq = s.pasta / "server.properties" if s else None
             return self.responder({"texto": arq.read_text("utf-8", "replace") if arq and arq.exists() else ""})
@@ -338,10 +362,19 @@ class Web(BaseHTTPRequestHandler):
         if rota == "desligar":
             threading.Thread(target=self.server.shutdown).start()
             return
+        if rota == "pasta_packs":
+            if not self.local():
+                return {"erro": "Essa ação só pode ser feita no próprio PC."}
+            pasta = q.get("p", "").strip().strip('"')
+            if pasta and not Path(pasta).is_dir():
+                return {"erro": "Pasta não encontrada."}
+            salvar_ajustes({"pasta_packs": pasta})
+            return {"ok": 1}
         s = todos.get(q.get("id"))
         ocupada = s and rota in ("apagar_mod", "mod", "atualizar_mod", "addon_toggle", "apagar_addon",
                                  "restaurar", "props", "arquivo", "link", "bedrock",
-                                 "excluir", "renomear") and (s.rodando() or s.fora() or s.ocupado)
+                                 "excluir", "renomear", "importar_enviar", "usar_pack",
+                                 "importar", "desfazer", "arq_salvar", "arq_enviar", "arq_renomear", "arq_apagar", "arq_pasta") and (s.rodando() or s.fora() or s.ocupado)
         if s is None or ocupada:
             self.close_connection = True
             return {"erro": "Instância não encontrada." if s is None else "Pare o servidor e espere as tarefas terminarem."}
@@ -361,6 +394,40 @@ class Web(BaseHTTPRequestHandler):
             for b in antigos:
                 (BASE / "backups" / b).rename(BASE / "backups" / (novo + b[len(s.nome):]))
             return {"id": novo}
+        if rota in ("importar_enviar", "arq_enviar"):
+            destino = importar.envio(s) if rota == "importar_enviar" else arquivos.gravavel(s, q.get("p"))
+            if rota == "arq_enviar" and destino.exists():
+                self.close_connection = True
+                return {"erro": "Já existe um arquivo com esse nome."}
+            temp = destino.with_name(destino.name + ".enviando")
+            try:
+                with open(temp, "wb") as f:
+                    while tamanho > 0:
+                        parte = self.rfile.read(min(tamanho, 1 << 20))
+                        if not parte:
+                            raise OSError("envio interrompido")
+                        f.write(parte)
+                        tamanho -= len(parte)
+                temp.replace(destino)
+            finally:
+                temp.unlink(missing_ok=True)
+            return
+        if rota == "arq_salvar":
+            return arquivos.salvar(s, q.get("p"), self.rfile.read(tamanho))
+        if rota == "arq_pasta":
+            return arquivos.nova_pasta(s, q.get("p"))
+        if rota == "arq_renomear":
+            return arquivos.renomear(s, q.get("p"), q.get("novo", ""))
+        if rota == "arq_apagar":
+            return arquivos.apagar(s, q.get("p"))
+        if rota == "usar_pack":
+            return importar.usar_pack(s, q.get("p", ""))
+        if rota == "importar":
+            importar.analisar(s)
+            s.tarefa("Importando mods", lambda: importar.instalar(s))
+            return
+        if rota == "desfazer":
+            return importar.desfazer(s)
         if rota == "bedrock":
             if not s.bedrock or s.fora():
                 return {"erro": "Feche o servidor Bedrock antes."}
