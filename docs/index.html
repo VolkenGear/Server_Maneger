@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Minecraft — Crie e gerencie servidores no seu PC</title>
+  <meta name="description" content="Programa para Windows que cria e gerencia servidores Minecraft Java e Bedrock no seu próprio PC." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-dot"></span>
+        <span>Painel Minecraft</span>
+      </a>
+      <nav class="links">
+        <a href="#recursos">Recursos</a>
+        <a href="#como-comecar">Como começar</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#devs">Desenvolvedores</a>
+        <a href="https://github.com/VolkenGear/Server_Maneger" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero container">
+      <div class="hero-text">
+        <span class="badge">Windows • Java &amp; Bedrock</span>
+        <h1>Crie e gerencie servidores Minecraft no seu próprio PC.</h1>
+        <p class="subtitle">
+          Instâncias Vanilla, Paper, Fabric, NeoForge, Forge, Quilt e Bedrock com download automático do servidor e do Java certo para cada versão.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/VolkenGear/Server_Maneger/releases/latest" target="_blank" rel="noreferrer">
+            Baixar Instalar-PainelMinecraft.exe
+          </a>
+          <a class="btn ghost" href="#como-comecar">Ver passo a passo</a>
+        </div>
+        <p class="hero-note">
+          Não precisa instalar o Python. O instalador não tem assinatura digital, então o Windows SmartScreen pode exibir um aviso — baixe apenas pela página de Releases.
+        </p>
+      </div>
+    </section>
+
+    <section id="recursos" class="section container">
+      <h2>Recursos</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Todas as plataformas</h3>
+          <p>Suporte a instâncias Vanilla, Paper, Fabric, NeoForge, Forge, Quilt e Bedrock em um só lugar.</p>
+        </article>
+        <article class="card">
+          <h3>Download automático</h3>
+          <p>Baixa automaticamente o servidor e a versão correta do Java para cada instância criada.</p>
+        </article>
+        <article class="card">
+          <h3>Mods e plugins</h3>
+          <p>Busca e instalação direto pelo Modrinth e pelo CurseForge (com sua própria chave de API).</p>
+        </article>
+        <article class="card">
+          <h3>Controle completo</h3>
+          <p>Console, gerenciamento de jogadores, backups, lixeira e reinício diário programado.</p>
+        </article>
+        <article class="card">
+          <h3>Jogue com amigos</h3>
+          <p>Integração com o playit.gg para liberar o servidor pela internet sem complicação.</p>
+        </article>
+        <article class="card">
+          <h3>Acesso pelo celular</h3>
+          <p>Controle com senha pela rede local. Os servidores continuam ligados mesmo com o painel fechado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="como-comecar" class="section container">
+      <h2>Como começar</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Instalação</h3>
+          <ol class="steps">
+            <li>Abra a página de <strong>Releases</strong> e baixe <code>Instalar-PainelMinecraft.exe</code>.</li>
+            <li>Execute o instalador. Não é preciso instalar o Python.</li>
+            <li>Abra o <strong>Painel Minecraft</strong> pela área de trabalho.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Primeiro servidor</h3>
+          <ol class="steps">
+            <li>Clique em <strong>Nova instância</strong>, escolha o tipo e a versão e aceite o EULA do Minecraft.</li>
+            <li>Aguarde o download e clique em <strong>Iniciar</strong>.</li>
+            <li>Para amigos de fora da sua rede, instale o <a href="https://playit.gg/download" target="_blank" rel="noreferrer">playit.gg</a> e configure em <strong>Ajustes</strong>.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="callout">
+        Fechar a janela deixa o painel no ícone perto do relógio. O PC precisa ficar ligado enquanto o servidor roda.
+        Seus dados ficam em <code>%LOCALAPPDATA%\PainelMinecraft</code>.
+      </p>
+    </section>
+
+    <section id="seguranca" class="section container">
+      <h2>Segurança</h2>
+      <div class="card warning-card">
+        <ul class="clean-list">
+          <li><strong>Nunca exponha a porta 8766</strong> (o painel) na internet nem crie túnel para ela.</li>
+          <li>O acesso pela rede local não é criptografado. Use uma <strong>senha forte</strong> e somente em redes de confiança.</li>
+          <li>Mods e plugins executam código no seu PC. Instale apenas de fontes confiáveis.</li>
+          <li>A busca no CurseForge exige sua própria chave de API.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="devs" class="section container">
+      <h2>Para desenvolvedores</h2>
+      <p class="section-intro">Com Python 3.9 ou superior:</p>
+      <div class="code-box">
+        <pre><code id="dev-cmd">pip install psutil pywebview pystray pillow
+python painel_web.py</code></pre>
+        <button id="copy-btn" type="button">Copiar comandos</button>
+      </div>
+      <p class="dev-note">
+        Para gerar o instalador, rode <code>criar_programa.bat</code> e compile <code>instalador.iss</code> no Inno Setup.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      Projeto pessoal, desenvolvido com apoio de inteligência artificial. Não é um produto oficial do Minecraft e não tem vínculo com a Mojang ou a Microsoft.
+    </p>
+    <p class="footer-links">
+      <a href="https://github.com/VolkenGear/Server_Maneger" target="_blank" rel="noreferrer">Repositório</a> •
+      <a href="https://github.com/VolkenGear/Server_Maneger/releases/latest" target="_blank" rel="noreferrer">Releases</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
