@@ -53,27 +53,27 @@
         <div class="hero-content animate-on-scroll">
           <span class="badge">
             <span class="badge-dot"></span>
-            Windows • Java &amp; Bedrock
+            <span data-content="hero.badge">Windows • Java &amp; Bedrock</span>
           </span>
-          <h1>Crie e gerencie servidores Minecraft no seu próprio PC</h1>
-          <p class="subtitle">
+          <h1 data-content="hero.title">Crie e gerencie servidores Minecraft no seu próprio PC</h1>
+          <p class="subtitle" data-content="hero.subtitle">
             Instâncias Vanilla, Paper, Fabric, NeoForge, Forge, Quilt e Bedrock com download automático do servidor e do Java certo para cada versão.
           </p>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/VolkenGear/Server_Maneger/releases/latest" target="_blank" rel="noreferrer">
+            <a class="btn primary" data-content="hero.btn_primary" href="https://github.com/VolkenGear/Server_Maneger/releases/latest" target="_blank" rel="noreferrer">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               Baixar instalador
             </a>
             <a class="btn ghost" href="#como-comecar">
-              Ver passo a passo
+              <span data-content="hero.btn_secondary">Ver passo a passo</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
             </a>
           </div>
-          <p class="hero-note">
+          <p class="hero-note" data-content="hero.note">
             Não precisa instalar o Python. O instalador não tem assinatura digital — o Windows SmartScreen pode exibir um aviso. Baixe apenas pela página de Releases.
           </p>
         </div>
@@ -116,11 +116,11 @@
     <section id="recursos" class="section">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <h2>Recursos</h2>
-          <p>Tudo que você precisa para rodar servidores de forma simples e completa.</p>
+          <h2 data-content="recursos.title">Recursos</h2>
+          <p data-content="recursos.description">Tudo que você precisa para rodar servidores de forma simples e completa.</p>
         </div>
 
-        <div class="grid">
+        <div class="grid" data-content="recursos.items">
           <article class="card animate-on-scroll">
             <div class="card-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
@@ -176,15 +176,15 @@
     <section id="como-comecar" class="section section-alt">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <h2>Como começar</h2>
-          <p>Em poucos minutos você já está com um servidor rodando.</p>
+          <h2 data-content="como_comecar.title">Como começar</h2>
+          <p data-content="como_comecar.description">Em poucos minutos você já está com um servidor rodando.</p>
         </div>
 
         <div class="two-col">
           <div class="card step-card animate-on-scroll">
             <div class="step-number">1</div>
-            <h3>Instalação</h3>
-            <ol class="steps">
+            <h3 data-content="como_comecar.passo1.title">Instalação</h3>
+            <ol class="steps" data-content="como_comecar.passo1.steps">
               <li>Abra a página de <strong>Releases</strong> e baixe <code>Instalar-PainelMinecraft.exe</code>.</li>
               <li>Execute o instalador. Não é preciso instalar o Python.</li>
               <li>Abra o <strong>Painel Minecraft</strong> pela área de trabalho.</li>
@@ -193,8 +193,8 @@
 
           <div class="card step-card animate-on-scroll">
             <div class="step-number">2</div>
-            <h3>Primeiro servidor</h3>
-            <ol class="steps">
+            <h3 data-content="como_comecar.passo2.title">Primeiro servidor</h3>
+            <ol class="steps" data-content="como_comecar.passo2.steps">
               <li>Clique em <strong>Nova instância</strong>, escolha o tipo e a versão e aceite o EULA do Minecraft.</li>
               <li>Aguarde o download e clique em <strong>Iniciar</strong>.</li>
               <li>Para amigos de fora da sua rede, instale o <a href="https://playit.gg/download" target="_blank" rel="noreferrer">playit.gg</a> e configure em <strong>Ajustes</strong>.</li>
@@ -204,7 +204,7 @@
 
         <div class="callout animate-on-scroll">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <p>
+          <p data-content="como_comecar.callout">
             Fechar a janela deixa o painel no ícone perto do relógio. O PC precisa ficar ligado enquanto o servidor roda.
             Seus dados ficam em <code>%LOCALAPPDATA%\PainelMinecraft</code>.
           </p>
@@ -216,12 +216,12 @@
     <section id="seguranca" class="section">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <h2>Segurança</h2>
-          <p>Algumas regras importantes para usar o painel com segurança.</p>
+          <h2 data-content="seguranca.title">Segurança</h2>
+          <p data-content="seguranca.description">Algumas regras importantes para usar o painel com segurança.</p>
         </div>
 
         <div class="card warning-card animate-on-scroll">
-          <ul class="clean-list">
+          <ul class="clean-list" data-content="seguranca.items">
             <li>
               <strong>Nunca exponha a porta 8766</strong> (o painel) na internet nem crie túnel para ela.
             </li>
@@ -243,8 +243,8 @@
     <section id="devs" class="section section-alt">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <h2>Para desenvolvedores</h2>
-          <p>Quer rodar a partir do código-fonte?</p>
+          <h2 data-content="devs.title">Para desenvolvedores</h2>
+          <p data-content="devs.description">Quer rodar a partir do código-fonte?</p>
         </div>
 
         <div class="card code-card animate-on-scroll">
@@ -257,7 +257,7 @@ python painel_web.py</code></pre>
               <span>Copiar</span>
             </button>
           </div>
-          <p class="dev-note">
+          <p class="dev-note" data-content="devs.note">
             Para gerar o instalador, rode <code>criar_programa.bat</code> e compile <code>instalador.iss</code> no Inno Setup.
           </p>
         </div>
@@ -279,16 +279,17 @@ python painel_web.py</code></pre>
         </span>
         <span>Painel Minecraft</span>
       </div>
-      <p class="footer-text">
+      <p class="footer-text" data-content="footer.text">
         Projeto pessoal, desenvolvido com apoio de inteligência artificial. Não é um produto oficial do Minecraft e não tem vínculo com a Mojang ou a Microsoft.
       </p>
       <div class="footer-links">
-        <a href="https://github.com/VolkenGear/Server_Maneger" target="_blank" rel="noreferrer">Repositório</a>
-        <a href="https://github.com/VolkenGear/Server_Maneger/releases/latest" target="_blank" rel="noreferrer">Releases</a>
+        <a data-content="footer.repo" href="https://github.com/VolkenGear/Server_Maneger" target="_blank" rel="noreferrer">Repositório</a>
+        <a data-content="footer.releases" href="https://github.com/VolkenGear/Server_Maneger/releases/latest" target="_blank" rel="noreferrer">Releases</a>
       </div>
     </div>
   </footer>
 
+  <script src="content-loader.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+{
+  "title": "Painel Minecraft — Crie e gerencie servidores no seu PC",
+  "description": "Programa para Windows que cria e gerencia servidores Minecraft Java e Bedrock no seu próprio PC. Vanilla, Paper, Fabric, NeoForge, Forge, Quilt e Bedrock.",
+  "hero": {
+    "badge": "Windows • Java & Bedrock",
+    "title": "Crie e gerencie servidores Minecraft no seu próprio PC",
+    "subtitle": "Instâncias Vanilla, Paper, Fabric, NeoForge, Forge, Quilt e Bedrock com download automático do servidor e do Java certo para cada versão.",
+    "btn_primary": "Baixar instalador",
+    "btn_primary_link": "https://github.com/VolkenGear/Server_Maneger/releases/latest",
+    "btn_secondary": "Ver passo a passo",
+    "note": "Não precisa instalar o Python. O instalador não tem assinatura digital — o Windows SmartScreen pode exibir um aviso. Baixe apenas pela página de Releases."
+  },
+  "recursos": {
+    "title": "Recursos",
+    "description": "Tudo que você precisa para rodar servidores de forma simples e completa.",
+    "items": [
+      {
+        "title": "Todas as plataformas",
+        "description": "Suporte a Vanilla, Paper, Fabric, NeoForge, Forge, Quilt e Bedrock em um só lugar."
+      },
+      {
+        "title": "Download automático",
+        "description": "Baixa automaticamente o servidor e a versão correta do Java para cada instância criada."
+      },
+      {
+        "title": "Mods e plugins",
+        "description": "Busca e instalação direto pelo Modrinth e pelo CurseForge (com sua própria chave de API)."
+      },
+      {
+        "title": "Controle completo",
+        "description": "Console, gerenciamento de jogadores, backups, lixeira e reinício diário programado."
+      },
+      {
+        "title": "Jogue com amigos",
+        "description": "Integração com o playit.gg para liberar o servidor pela internet sem complicação."
+      },
+      {
+        "title": "Acesso pelo celular",
+        "description": "Controle com senha pela rede local. Os servidores continuam ligados mesmo com o painel fechado."
+      }
+    ]
+  },
+  "como_comecar": {
+    "title": "Como começar",
+    "description": "Em poucos minutos você já está com um servidor rodando.",
+    "passo1": {
+      "title": "Instalação",
+      "steps": [
+        "Abra a página de Releases e baixe Instalar-PainelMinecraft.exe.",
+        "Execute o instalador. Não é preciso instalar o Python.",
+        "Abra o Painel Minecraft pela área de trabalho."
+      ]
+    },
+    "passo2": {
+      "title": "Primeiro servidor",
+      "steps": [
+        "Clique em Nova instância, escolha o tipo e a versão e aceite o EULA do Minecraft.",
+        "Aguarde o download e clique em Iniciar.",
+        "Para amigos de fora da sua rede, instale o playit.gg e configure em Ajustes."
+      ]
+    },
+    "callout": "Fechar a janela deixa o painel no ícone perto do relógio. O PC precisa ficar ligado enquanto o servidor roda. Seus dados ficam em %LOCALAPPDATA%\\PainelMinecraft."
+  },
+  "seguranca": {
+    "title": "Segurança",
+    "description": "Algumas regras importantes para usar o painel com segurança.",
+    "items": [
+      "Nunca exponha a porta 8766 (o painel) na internet nem crie túnel para ela.",
+      "O acesso pela rede local não é criptografado. Use uma senha forte e somente em redes de confiança.",
+      "Mods e plugins executam código no seu PC. Instale apenas de fontes confiáveis.",
+      "A busca no CurseForge exige sua própria chave de API."
+    ]
+  },
+  "devs": {
+    "title": "Para desenvolvedores",
+    "description": "Quer rodar a partir do código-fonte?",
+    "commands": "pip install psutil pywebview pystray pillow\npython painel_web.py",
+    "note": "Para gerar o instalador, rode criar_programa.bat e compile instalador.iss no Inno Setup."
+  },
+  "footer": {
+    "text": "Projeto pessoal, desenvolvido com apoio de inteligência artificial. Não é um produto oficial do Minecraft e não tem vínculo com a Mojang ou a Microsoft.",
+    "repo_link": "https://github.com/VolkenGear/Server_Maneger",
+    "releases_link": "https://github.com/VolkenGear/Server_Maneger/releases/latest"
+  }
+}
