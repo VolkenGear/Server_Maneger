@@ -3,31 +3,26 @@
 
 backend:
   name: github
-  repo: VolkenGear/Server_Maneger   # ← confirme se o repositório está correto
-  branch: main                     # ou master, conforme o seu repo
-  base_url: https://api.github.com
+  repo: VolkenGear/Server_Maneger
+  branch: main
 
-# Pasta onde as mídias (imagens, gifs) serão salvas
-media_folder: "uploads"
-public_folder: "/uploads"
+# Guardado no repo em docs/uploads; servido no Pages sob /Server_Maneger/uploads
+media_folder: "docs/uploads"
+public_folder: "/Server_Maneger/uploads"
 
-# Interface em português
 locale: "pt"
 
-# Coleções (o que você pode editar)
 collections:
-  # ========== Conteúdo principal do site ==========
   - name: "site"
     label: "Conteúdo do Site"
     files:
       - name: "conteudo"
         label: "Textos e Seções"
-        file: "content/site.json"
+        file: "docs/content/site.json"
         fields:
           - { label: "Título da página", name: "title", widget: "string" }
           - { label: "Descrição (meta)", name: "description", widget: "text" }
 
-          # Hero
           - label: "Hero (topo)"
             name: "hero"
             widget: "object"
@@ -35,18 +30,37 @@ collections:
               - { label: "Badge", name: "badge", widget: "string" }
               - { label: "Título principal", name: "title", widget: "string" }
               - { label: "Subtítulo", name: "subtitle", widget: "text" }
-              - { label: "Texto do botão principal", name: "btn_primary", widget: "string" }
-              - { label: "Link do botão principal", name: "btn_primary_link", widget: "string" }
-              - { label: "Texto do botão secundário", name: "btn_secondary", widget: "string" }
-              - { label: "Aviso abaixo dos botões", name: "note", widget: "text" }
+              - {
+                  label: "Texto do botão principal",
+                  name: "btn_primary",
+                  widget: "string",
+                }
+              - {
+                  label: "Link do botão principal",
+                  name: "btn_primary_link",
+                  widget: "string",
+                }
+              - {
+                  label: "Texto do botão secundário",
+                  name: "btn_secondary",
+                  widget: "string",
+                }
+              - {
+                  label: "Aviso abaixo dos botões",
+                  name: "note",
+                  widget: "text",
+                }
 
-          # Recursos
           - label: "Seção Recursos"
             name: "recursos"
             widget: "object"
             fields:
               - { label: "Título da seção", name: "title", widget: "string" }
-              - { label: "Descrição da seção", name: "description", widget: "string" }
+              - {
+                  label: "Descrição da seção",
+                  name: "description",
+                  widget: "string",
+                }
               - label: "Cards de recursos"
                 name: "items"
                 widget: "list"
@@ -54,7 +68,6 @@ collections:
                   - { label: "Título", name: "title", widget: "string" }
                   - { label: "Descrição", name: "description", widget: "text" }
 
-          # Como começar
           - label: "Seção Como começar"
             name: "como_comecar"
             widget: "object"
@@ -66,16 +79,25 @@ collections:
                 widget: "object"
                 fields:
                   - { label: "Título", name: "title", widget: "string" }
-                  - { label: "Itens (um por linha)", name: "steps", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+                  - {
+                      label: "Itens (um por linha)",
+                      name: "steps",
+                      widget: "list",
+                      field: { label: "Item", name: "item", widget: "string" },
+                    }
               - label: "Passo 2 - Primeiro servidor"
                 name: "passo2"
                 widget: "object"
                 fields:
                   - { label: "Título", name: "title", widget: "string" }
-                  - { label: "Itens (um por linha)", name: "steps", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+                  - {
+                      label: "Itens (um por linha)",
+                      name: "steps",
+                      widget: "list",
+                      field: { label: "Item", name: "item", widget: "string" },
+                    }
               - { label: "Aviso / Callout", name: "callout", widget: "text" }
 
-          # Segurança
           - label: "Seção Segurança"
             name: "seguranca"
             widget: "object"
@@ -87,7 +109,6 @@ collections:
                 widget: "list"
                 field: { label: "Item", name: "item", widget: "string" }
 
-          # Desenvolvedores
           - label: "Seção Desenvolvedores"
             name: "devs"
             widget: "object"
@@ -97,22 +118,33 @@ collections:
               - { label: "Comandos (código)", name: "commands", widget: "text" }
               - { label: "Nota adicional", name: "note", widget: "text" }
 
-          # Footer
           - label: "Rodapé"
             name: "footer"
             widget: "object"
             fields:
               - { label: "Texto do rodapé", name: "text", widget: "text" }
-              - { label: "Link do repositório", name: "repo_link", widget: "string" }
-              - { label: "Link dos Releases", name: "releases_link", widget: "string" }
+              - {
+                  label: "Link do repositório",
+                  name: "repo_link",
+                  widget: "string",
+                }
+              - {
+                  label: "Link dos Releases",
+                  name: "releases_link",
+                  widget: "string",
+                }
 
-  # ========== Galeria / Mídias ==========
   - name: "midias"
     label: "Imagens e GIFs"
-    folder: "uploads"
+    folder: "docs/uploads"
     create: true
     slug: "{{slug}}"
     fields:
       - { label: "Nome do arquivo", name: "title", widget: "string" }
       - { label: "Arquivo", name: "image", widget: "image" }
-      - { label: "Descrição (opcional)", name: "description", widget: "string", required: false }
+      - {
+          label: "Descrição (opcional)",
+          name: "description",
+          widget: "string",
+          required: false,
+        }
